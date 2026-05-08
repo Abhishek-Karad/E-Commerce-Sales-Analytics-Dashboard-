@@ -3,13 +3,23 @@ import pandas as pd
 from sqlalchemy import create_engine
 import plotly.graph_objects as go
 import plotly.express as px
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # -----------------------
 # Database Connection
 # -----------------------
 
+db_user = os.getenv("DB_USER")
+db_password = os.getenv("DB_PASSWORD")
+db_host = os.getenv("DB_HOST")
+db_name = os.getenv("DB_NAME")
+
 engine = create_engine(
-    "mysql+pymysql://root:abhishek29@localhost/PROJECT1"
+    f"mysql+pymysql://{db_user}:{db_password}@{db_host}/{db_name}"
 )
 
 # -----------------------
